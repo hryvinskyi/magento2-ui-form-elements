@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   picker gets. The preview prints its value as stored, without quotes. A `text` field is edited as before, whatever
   its `scalarType` says.
 - **The tunable `previewTitle`**: the preview block's heading, already translated. Empty keeps *Expression Preview*.
-- German and Ukrainian dictionaries.
+- Dictionaries for 25 locales besides `en_US`, machine-translated.
 
 ### Changed
 - The public mount loads the component and its templates with itself, so a page that asks for the module ahead of
