@@ -14,7 +14,7 @@
  * rendered element, no registry entry and no reported value behind.
  */
 import {test, expect} from './fixtures.mjs';
-import {STORED_RULE, builderElementConfig} from './scenario.mjs';
+import {STORED_RULE, builderElementConfig, combine, leaf} from './scenario.mjs';
 
 /**
  * Mount options with the stored rule and no match-count endpoint, so the page sends no request.
@@ -103,6 +103,35 @@ test.describe('mount()', () => {
         await expect(host.locator('.ufe-expression-builder')).toHaveCount(1);
         await expect(host.locator('.ufe-expr__heading')).toHaveText('Only when');
         await expect(host.locator('select[aria-label="Field"]')).toHaveCount(6);
+    });
+
+    test('edits a scalar field in the editor of its type, and heads the preview with the caller\'s wording', async ({page, builder}) => {
+        const day = {type: 'day', label: 'Day', attribute: 'day', valueType: 'scalar', scalarType: 'date', operators: [
+            {value: '>=', label: 'is on or after'}, {value: '()', label: 'is one of'}
+        ]};
+        const rule = (operator, value) => JSON.stringify(combine('all', [leaf('day', operator, value)]));
+
+        await mountInto(page, 'pages', mountOptions({
+            value: rule('>=', '2026-12-01'), previewTitle: 'In words', builderConfig: {fields: [day]}
+        }));
+        await mountInto(page, 'listed', mountOptions({value: rule('()', '2026-12-01,2026-12-02'), builderConfig: {fields: [day]}}));
+
+        const editor = page.locator('#pages').getByLabel('Value', {exact: true});
+
+        await expect(editor).toHaveAttribute('type', 'date');
+        await expect(editor).toHaveValue('2026-12-01');
+        await expect(page.locator('#pages .ufe-expr__preview-title')).toHaveText('In words');
+        await expect(page.locator('#listed .ufe-expr__preview-title')).toHaveText(/^Expression Preview/);
+        await expect(page.locator('#listed').getByLabel('Value', {exact: true})).toHaveAttribute('type', 'text');
+
+        await editor.fill('2026-12-24');
+        await editor.blur();
+        await settle(page);
+
+        const values = await reported(page, 'pages');
+
+        expect(JSON.parse(values.at(-1)).conditions[0].value).toBe('2026-12-24');
+        await expect(page.locator('#pages .ufe-expr__preview')).toContainText('2026-12-24');
     });
 
     test('reports neither the value it was mounted with nor its own rewrite of it', async ({page, builder}) => {

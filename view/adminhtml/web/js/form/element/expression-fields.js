@@ -41,6 +41,11 @@ define([], function () {
     var ATTRIBUTE_VALUE_TYPE = 'product-attribute';
 
     /**
+     * Value type of a field edited in the editor its own `scalarType` names.
+     */
+    var SCALAR_VALUE_TYPE = 'scalar';
+
+    /**
      * The entries of a descriptor list: an array as it is, an object's own values, anything else
      * as none. A PHP array with gaps in its keys arrives as a JSON object.
      *
@@ -283,6 +288,17 @@ define([], function () {
      */
     function followsAttribute(field) {
         return !!field && field.valueType === ATTRIBUTE_VALUE_TYPE;
+    }
+
+    /**
+     * True when the field's value is edited in the editor of its scalar type: the picked attribute's
+     * for a value that follows the attribute, the field's own `scalarType` for a `scalar` field.
+     *
+     * @param {Object|null} field
+     * @returns {Boolean}
+     */
+    function editsScalarType(field) {
+        return followsAttribute(field) || (!!field && field.valueType === SCALAR_VALUE_TYPE);
     }
 
     /**
@@ -562,6 +578,7 @@ define([], function () {
         defaultValue: defaultValue,
         valueType: valueType,
         followsAttribute: followsAttribute,
+        editsScalarType: editsScalarType,
         valueOptions: valueOptions,
         attributes: attributes,
         placeholder: placeholder,

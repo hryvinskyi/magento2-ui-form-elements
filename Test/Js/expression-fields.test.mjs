@@ -172,6 +172,14 @@ export function buildTests(expressionFields) {
         assert.strictEqual(expressionFields.scalarDescriptor(null, () => attribute), null);
     });
 
+    test('editsScalarType: a value that follows the attribute and a scalar field, and no other field', () => {
+        assert.strictEqual(expressionFields.editsScalarType(picker()), true);
+        assert.strictEqual(expressionFields.editsScalarType({valueType: 'scalar', scalarType: 'date'}), true);
+        assert.strictEqual(expressionFields.editsScalarType({valueType: 'text', scalarType: 'date'}), false,
+            'a text field names a scalar type for its validator alone');
+        assert.strictEqual(expressionFields.editsScalarType(null), false);
+    });
+
     /**
      * A probe whose every member answers a fixed value and records, in order, that it was asked.
      *

@@ -47,7 +47,8 @@ define([], function () {
         'countDebounce',
         'joinerStyle',
         'density',
-        'showPreview'
+        'showPreview',
+        'previewTitle'
     ]);
 
     /**

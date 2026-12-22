@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **The field value type `scalar`.** A field with `valueType: 'scalar'` is edited in the editor its `scalarType`
+  names — a date picker for `date`, a number input for `integer` and `float` — the same one an attribute of the
+  picker gets. The preview prints its value as stored, without quotes. A `text` field is edited as before, whatever
+  its `scalarType` says.
+- **The tunable `previewTitle`**: the preview block's heading, already translated. Empty keeps *Expression Preview*.
+- German and Ukrainian dictionaries.
+
+### Changed
+- The public mount loads the component and its templates with itself, so a page that asks for the module ahead of
+  time draws the builder at the call without another request.
+
 ## [1.3.0] - 2026-11-22
 
 ### Added

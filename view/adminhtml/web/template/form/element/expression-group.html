@@ -587,7 +587,7 @@
                     </div>
                     <!-- /ko -->
 
-                    <!-- ko if: $parent.builder.valueTypeFor(row) === 'product-attribute' -->
+                    <!-- ko if: $parent.builder.rowEditsScalarType(row) -->
                         <!-- The attribute's option list is on its way — descriptors ship without
                              their lists, and the fetch starts the moment the attribute is
                              selected. The placeholder holds the editor's place so the option-less

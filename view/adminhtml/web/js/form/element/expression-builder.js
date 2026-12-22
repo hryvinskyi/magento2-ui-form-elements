@@ -455,7 +455,11 @@ define([
             // Whether the preview block — structured preview, match-count badge, warnings —
             // renders at all. On by default: it is the only place the authored rule is stated
             // in words.
-            showPreview: true
+            showPreview: true,
+
+            // The preview block's heading, already translated by the consumer; empty for the shipped
+            // one.
+            previewTitle: ''
         },
 
         initialize: function () {
@@ -511,6 +515,7 @@ define([
             this.joinerStyle = this._tunableChoice('joinerStyle', expressionConfig.JOINER_STYLES);
             this.density = this._tunableChoice('density', expressionConfig.DENSITIES);
             this.showPreview = expressionConfig.enabledUnlessFalse(this.showPreview);
+            this.previewTitle = expressionConfig.textOrEmpty(this.previewTitle) || $t('Expression Preview');
 
             this.fieldsByType = expressionConfig.indexFieldsByType(this.fields);
 
@@ -1508,6 +1513,17 @@ define([
                     });
                 }
             });
+        },
+
+        /**
+         * True when the row's value is edited in the editor of its scalar type, or in the pickers an
+         * attribute has in its place (expression-fields editsScalarType()).
+         *
+         * @param {Object} row Row view-model.
+         * @returns {Boolean}
+         */
+        rowEditsScalarType: function (row) {
+            return expressionFields.editsScalarType(this.fieldsByType[row.fieldType()] || null);
         },
 
         /**

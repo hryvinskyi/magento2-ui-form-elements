@@ -27,14 +27,14 @@ const option = (value, label) => ({value, label});
  * @param {string} [attribute] Defaults to the type, as for every field but the attribute picker.
  * @returns {Object} One stored condition.
  */
-const leaf = (type, operator, value, attribute = type) => ({type, attribute, operator, value, is_value_processed: null});
+export const leaf = (type, operator, value, attribute = type) => ({type, attribute, operator, value, is_value_processed: null});
 
 /**
  * @param {string} aggregator
  * @param {Object[]} conditions
  * @returns {Object} One stored group.
  */
-const combine = (aggregator, conditions) => ({
+export const combine = (aggregator, conditions) => ({
     type: 'test/combine',
     attribute: null,
     operator: null,

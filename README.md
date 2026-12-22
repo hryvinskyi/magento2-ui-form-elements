@@ -135,13 +135,13 @@ semantics, or cannot count its matches, omits the key rather than getting a wron
 | `childType` | string | picker only: the concrete condition class written for each chosen attribute |
 | `label` | string | what the admin sees in the Field dropdown (already translated) |
 | `attribute` | string | the condition's attribute code; omitted for the picker. Also a `coherence.requirements` lookup key |
-| `valueType` | string | `text` \| `select` \| `multiselect` \| `product-attribute` — which value editor renders |
+| `valueType` | string | `text` \| `select` \| `multiselect` \| `scalar` \| `product-attribute` — which value editor renders; `scalar` is the editor of the field's `scalarType` (a date picker, a number input) |
 | `operators` | list | `{value, label}` entries offered for this field; `list: true` on an entry makes its value a list, like `()`/`!()` |
 | `options` | list | `select`/`multiselect`: `{value, label}`, optionally `+ {level, parent}` (see below) |
 | `attributes` | list | picker only: the attribute descriptors |
 | `placeholder` | string | free-text editor placeholder (already translated); absent → none |
 | `unit` | string | shown beside the field's value editor, saying what the number is entered in (a currency or weight code — codes are never translated); absent → no unit element |
-| `scalarType` | string | pins the **default advisory validator** for this field's scalar editor |
+| `scalarType` | string | the value type of a `scalar` field — its editor and its default validator; on a `text` field it pins the **default advisory validator** alone |
 
 An **operator entry** may carry two further keys:
 
@@ -321,6 +321,7 @@ XML without touching this module.
 | `joinerStyle` | `'rail'` | how the joining of a group's children is drawn: `rail` runs a tinted line down the group's left edge carrying the aggregator word, `chip` spells the word between every two children, `none` keeps only the separator lines. One treatment for the whole builder |
 | `density` | `'comfortable'` | vertical rhythm of the condition rows; `compact` tightens the row padding for forms that embed the builder among a lot of chrome |
 | `showPreview` | `true` | whether the preview block — structured preview, match-count badge, warnings — renders at all |
+| `previewTitle` | `''` | the preview block's heading, already translated; empty keeps the shipped *Expression Preview* |
 
 Override them in the field's config array:
 
@@ -449,10 +450,10 @@ Then name them from your PHP config. A validator is named by an operator entry:
 ['value' => '==', 'label' => __('is'), 'validate' => 'ean13'],
 ```
 
-A value type is named by `scalarType`. Note the asymmetry, because it is easy to trip over: the generic
-scalar editor renders in the **attribute picker's** value column, so a `scalarType` on a picker
-*attribute* descriptor selects both the editor and its default validator, while a `scalarType` on a
-*field* descriptor selects only the default validator (the field keeps its `valueType` editor).
+A value type is named by `scalarType`. On a picker *attribute* descriptor, and on a *field* whose
+`valueType` is `scalar`, it selects both the editor and its default validator. On a field of any other
+`valueType` it selects only the default validator: the field keeps its `valueType` editor. A `scalar`
+field whose operator takes a list is edited as comma-separated text.
 `ProductAttributeMetaProviderInterface::getAttributes()` does not emit `scalarType`, so add it to the
 descriptors you want to pin:
 

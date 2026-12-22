@@ -44,6 +44,16 @@ define([
         },
 
         /**
+         * A typed value — a date, a number — prints as it is stored, an empty one as quoted text.
+         *
+         * @param {*} value
+         * @returns {String|null} null to fall back to quoted text.
+         */
+        'scalar': function (value) {
+            return value === null || value === undefined || value === '' ? null : String(value);
+        },
+
+        /**
          * An attribute's value is an option's label while the attribute has an option list, and an
          * unselected one — an options caption writes undefined — prints as the quoted empty value,
          * never as a label lookup. Without a list it is quoted text.

@@ -31,7 +31,7 @@
     <!-- ko if: showPreviewBlock() -->
     <div class="ufe-expr__preview-block">
         <div class="ufe-expr__preview-header">
-            <div class="ufe-expr__preview-title" data-bind="i18n: 'Expression Preview'"></div>
+            <div class="ufe-expr__preview-title" data-bind="text: previewTitle"></div>
             <!-- Match-count badge. Rendered from the first paint and hidden while there is nothing
                  to count, rather than inserted with its first message: a live region announced only
                  once it enters the DOM is announced only by chance. Polite, like the preview it sits

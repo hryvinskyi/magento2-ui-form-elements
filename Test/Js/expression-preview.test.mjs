@@ -96,6 +96,12 @@ export function buildTests(expressionPreview) {
         assert.strictEqual(asked, 4, 'a value that does not follow an attribute never asks about its list');
     });
 
+    test('valueText: a typed value prints as it is stored, an empty one as the empty string', () => {
+        assert.strictEqual(expressionPreview.valueText('2026-12-01', 'scalar', (v) => 'L' + v, () => true), '2026-12-01');
+        assert.strictEqual(expressionPreview.valueText(0, 'scalar', (v) => 'L' + v, () => true), '0');
+        assert.strictEqual(expressionPreview.valueText('', 'scalar', (v) => 'L' + v, () => true), '""');
+    });
+
     test('valueText: anything else is quoted text, an empty or zero value as the empty string', () => {
         assert.strictEqual(expressionPreview.valueText('abc', 'text', (v) => v, () => true), '"abc"');
         assert.strictEqual(expressionPreview.valueText(null, 'text', (v) => v, () => true), '""');

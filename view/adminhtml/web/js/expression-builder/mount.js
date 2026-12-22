@@ -13,8 +13,9 @@
  * It creates the builder the way a form does — Magento's layout processor instantiates the component
  * under a registry name, and Magento's `scope` binding renders it through `getTemplate()` — into an
  * element of its own appended to the host, so the host's own attributes and children stay the
- * caller's. Importing this module does nothing; the work starts at the call, which is safe at any
- * time after the host exists, before or after DOMContentLoaded.
+ * caller's. Importing this module draws nothing; the work starts at the call, which is safe at any
+ * time after the host exists, before or after DOMContentLoaded. The component and its templates are
+ * asked for with the module, so a page that loads it ahead has nothing left to fetch at the call.
  *
  * The contract a caller can rely on:
  *
@@ -37,7 +38,11 @@ define([
     'uiRegistry',
     'Hryvinskyi_UiFormElements/js/expression-builder/mount-options',
     'Hryvinskyi_UiFormElements/js/expression-builder/value-sync',
-    'Magento_Ui/js/lib/knockout/bootstrap'
+    'Magento_Ui/js/lib/knockout/bootstrap',
+    'Hryvinskyi_UiFormElements/js/form/element/expression-builder',
+    'text!Hryvinskyi_UiFormElements/template/form/element/expression-builder.html',
+    'text!Hryvinskyi_UiFormElements/template/form/element/expression-group.html',
+    'text!Hryvinskyi_UiFormElements/template/form/element/expression-preview.html'
 ], function (ko, layout, registry, mountOptions, valueSync) {
     'use strict';
 

@@ -61,7 +61,7 @@ interface ExpressionBuilderConfigInterface extends ArgumentInterface, \JsonSeria
      *  - `childType`  string  (picker only) the concrete condition class written for each chosen attribute
      *  - `label`      string  what the admin sees in the field dropdown
      *  - `attribute`  string  the condition's attribute code (omitted for the picker)
-     *  - `valueType`  string  `text` | `select` | `multiselect` | `product-attribute`
+     *  - `valueType`  string  `text` | `select` | `multiselect` | `scalar` | `product-attribute`
      *  - `operators`  array   list of `{value, label}` pairs offered for this field
      *  - `options`    array   (select/multiselect) list of `{value, label}` pairs
      *  - `attributes` array   (picker only) selectable attributes with their input type and options
@@ -77,8 +77,9 @@ interface ExpressionBuilderConfigInterface extends ArgumentInterface, \JsonSeria
      *
      * Scalar value editors (single-valued operator, no option list) resolve through a value-type
      * registry: built-in names `text`, `integer`, `float`, `date`, `time`, `email`, each contributing its
-     * native input attributes and an optional default validator. A picker attribute descriptor — and, for
-     * the validator default only, a field descriptor — may pin its type explicitly with `scalarType`;
+     * native input attributes and an optional default validator. A picker attribute descriptor and a field
+     * of value type `scalar` — and, for the validator default only, any other field descriptor — may pin
+     * their type explicitly with `scalarType`;
      * without it the attribute's EAV input type decides, then the operator-set heuristic, then plain text.
      * Both axes are open to consumers through a RequireJS mixin on
      * `Hryvinskyi_UiFormElements/js/form/element/expression-value`, with no edits to this module:

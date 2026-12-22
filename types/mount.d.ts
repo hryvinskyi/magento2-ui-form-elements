@@ -37,6 +37,8 @@ declare module 'Hryvinskyi_UiFormElements/js/expression-builder/mount' {
         readonly joinerStyle?: 'rail' | 'chip' | 'none';
         readonly density?: 'comfortable' | 'compact';
         readonly showPreview?: boolean;
+        /** The preview block's heading, already translated; without it the shipped one. */
+        readonly previewTitle?: string;
     }
 
     export interface ExpressionBuilderMountOptions extends ExpressionBuilderTunables {
