@@ -848,6 +848,118 @@ through its link after `initialize()` — is loaded into the tree the same way. 
 is neither the tree's own serialisation nor `loadStoredValue()`'s own write, so the builder's auto-save
 never reloads the tree and a load cannot loop.
 
+## Settings described as data
+
+A thing with settings of its own can describe them and bring no form. The page that shows the settings draws a control
+for each by its `kind`, and the values that come back are read against the same description. The package brings the
+description, the reader and the form for a browser. It brings no controls: the page draws them.
+
+```php
+// $settings is a Hryvinskyi\UiFormElements\Api\Settings\SettingFactoryInterface
+$description = [
+    $settings->setting('from', SettingKindInterface::SELECT, (string) __('Which products'), 'category', [
+        $settings->option('category', (string) __('From a category')),
+        $settings->option('new', (string) __('New')),
+    ]),
+    $settings->setting(
+        'category',
+        SettingKindInterface::CATEGORY,
+        (string) __('Category'),
+        null,
+        shownWhen: [$settings->condition('from', ['category'])]
+    ),
+    $settings->setting(
+        'limit',
+        SettingKindInterface::NUMBER,
+        (string) __('At most'),
+        12,
+        limits: $settings->limits(1, 48, 1),
+        suffix: (string) __('items')
+    ),
+];
+
+// $reader is a Hryvinskyi\UiFormElements\Api\Settings\SettingReaderInterface
+$values = $reader->read($description, $given);
+$values->getRefusals();       // what was not taken: a code, a reason and a sentence for the person
+$values->getWhole('limit');   // the value, or the default
+$values->isOffered('category');
+```
+
+- **Nothing is thrown for a value that does not fit.** Its setting takes the default. A save looks at `getRefusals()`
+  and refuses; a page that only uses stored values goes on.
+- **`shownWhen`** lists conditions, and all of them have to be met. A condition names another setting and the values of
+  which it has to have one. It can also name a fact that is no setting: pass facts as the third argument of `read()`.
+  A setting that is not offered keeps its value. An *option* that is not offered gives way to the first one that is.
+- **`unavailable`** is a sentence: the setting keeps its place and its value, and is drawn switched off with the reason.
+- **A step that is an `int`** takes whole numbers only. A fractional step, or none, takes any number within the limits.
+
+### The kinds
+
+| Kind | Value |
+| --- | --- |
+| `select`, `segmented`, `radio`, `picture_choice` | the value of an option |
+| `switch` | `true` or `false` |
+| `fixed` | the default; nobody can change it |
+| `number`, `range` | a number |
+| `text`, `long`, `css` | a text; `css` is not checked, its owner checks it |
+| `tags` | a list of texts, each once |
+| `category` | an id, or `null` |
+| `categories`, `products` | a list of ids, in the chosen order |
+| `conditions` | the text the expression builder gives, `''` for none |
+| `folder` | a path from the media directory, `''` for none; it never leads out of it |
+| `date` | `Y-m-d`, `''` for none |
+| `position` | `top-left`, `top-center`, `top-right`, `middle-left`, `middle`, `middle-right`, `bottom-left`, `bottom-center`, `bottom-right` |
+| `screens` | `{"desktop": 4, "tablet": 3, "phone": 1.3}`, a number for each screen |
+| `screen_choice` | the same with the value of an option for each screen |
+
+To add a kind, implement `SettingKindInterface` and register it under its code in the **global** `etc/di.xml`; an area
+`di.xml` that names `kinds` replaces the whole list in that area.
+
+```xml
+<type name="Hryvinskyi\UiFormElements\Model\Settings\SettingReader">
+    <arguments>
+        <argument name="kinds" xsi:type="array">
+            <item name="vendor_colour" xsi:type="object">Vendor\Module\Model\Setting\Colour</item>
+        </argument>
+    </arguments>
+</type>
+```
+
+### The form for a browser
+
+`SettingDocumentInterface::describe($description)` gives a list with one object for each setting. Every member is always
+there.
+
+```json
+{
+    "code": "order",
+    "kind": "select",
+    "label": "Order",
+    "default": "position",
+    "options": [
+        {
+            "value": "position",
+            "label": "As in the category",
+            "description": "",
+            "icon": "",
+            "note": "",
+            "shownWhen": [{"setting": "from", "values": ["category"]}]
+        }
+    ],
+    "limits": null,
+    "help": "",
+    "placeholder": "",
+    "suffix": "",
+    "monospace": false,
+    "group": "",
+    "shownWhen": [],
+    "unavailable": null
+}
+```
+
+`limits` is `{"least": 1, "most": 48, "step": 1}` or `null`, and each of the three can be `null`. `note` stands in place
+of `help` while its option is chosen. `group` is the code of a tab or a section, which the page names.
+
 ## Module layout
 
 The front end splits by concern into dependency-light AMD modules — never a util grab-bag. No module but

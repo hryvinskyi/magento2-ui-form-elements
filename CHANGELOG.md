@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-27
+
+### Added
+- **Settings described as data** (`Api/Settings`). A module describes the settings of its own thing — code, kind,
+  label, default, options, limits, help, the conditions under which a setting or an option is offered, and why it is
+  not available — and brings no form. `SettingFactoryInterface` creates the descriptions.
+- `SettingReaderInterface` reads the values a person gave against a description. Unknown names and values of the wrong
+  kind are refused by name, all of them at once, and a setting without a value takes its default.
+- 21 kinds of settings. The list is open: a module adds a kind to the `kinds` argument of
+  `Model\Settings\SettingReader`.
+- `SettingDocumentInterface` gives the description as plain data for a browser.
+- The package asks for the `mbstring` extension.
+
 ## [1.4.0] - 2026-12-22
 
 ### Added

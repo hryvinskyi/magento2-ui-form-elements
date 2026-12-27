@@ -51,4 +51,66 @@
         admin controllers and ui_component config blocks). A consuming class WITHOUT such a <type>
         mapping silently receives the bare preference, and with it the empty whitelist.
     -->
+
+    <!-- Settings described as data -->
+    <preference for="Hryvinskyi\UiFormElements\Api\Settings\SettingInterface"
+                type="Hryvinskyi\UiFormElements\Model\Settings\Setting"/>
+    <preference for="Hryvinskyi\UiFormElements\Api\Settings\SettingOptionInterface"
+                type="Hryvinskyi\UiFormElements\Model\Settings\SettingOption"/>
+    <preference for="Hryvinskyi\UiFormElements\Api\Settings\SettingConditionInterface"
+                type="Hryvinskyi\UiFormElements\Model\Settings\SettingCondition"/>
+    <preference for="Hryvinskyi\UiFormElements\Api\Settings\SettingLimitsInterface"
+                type="Hryvinskyi\UiFormElements\Model\Settings\SettingLimits"/>
+    <preference for="Hryvinskyi\UiFormElements\Api\Settings\SettingValuesInterface"
+                type="Hryvinskyi\UiFormElements\Model\Settings\SettingValues"/>
+    <preference for="Hryvinskyi\UiFormElements\Api\Settings\SettingRefusalInterface"
+                type="Hryvinskyi\UiFormElements\Model\Settings\SettingRefusal"/>
+    <preference for="Hryvinskyi\UiFormElements\Api\Settings\SettingFactoryInterface"
+                type="Hryvinskyi\UiFormElements\Model\Settings\SettingFactoryAdapter"/>
+    <preference for="Hryvinskyi\UiFormElements\Api\Settings\SettingReaderInterface"
+                type="Hryvinskyi\UiFormElements\Model\Settings\SettingReader"/>
+    <preference for="Hryvinskyi\UiFormElements\Api\Settings\SettingDocumentInterface"
+                type="Hryvinskyi\UiFormElements\Model\Settings\SettingDocument"/>
+    <preference for="Hryvinskyi\UiFormElements\Model\Settings\ReadingFactoryInterface"
+                type="Hryvinskyi\UiFormElements\Model\Settings\ReadingFactoryAdapter"/>
+    <virtualType name="Hryvinskyi\UiFormElements\Model\Settings\Kind\NumberForEachScreen"
+                 type="Hryvinskyi\UiFormElements\Model\Settings\Kind\EachScreen">
+        <arguments>
+            <argument name="kind" xsi:type="object">Hryvinskyi\UiFormElements\Model\Settings\Kind\Number</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Hryvinskyi\UiFormElements\Model\Settings\Kind\ChoiceForEachScreen"
+                 type="Hryvinskyi\UiFormElements\Model\Settings\Kind\EachScreen">
+        <arguments>
+            <argument name="kind" xsi:type="object">Hryvinskyi\UiFormElements\Model\Settings\Kind\Choice</argument>
+        </arguments>
+    </virtualType>
+    <!-- The kinds of settings by their codes; a module adds a kind of its own as an item, in its global di.xml -->
+    <type name="Hryvinskyi\UiFormElements\Model\Settings\SettingReader">
+        <arguments>
+            <argument name="kinds" xsi:type="array">
+                <item name="select" xsi:type="object">Hryvinskyi\UiFormElements\Model\Settings\Kind\Choice</item>
+                <item name="segmented" xsi:type="object">Hryvinskyi\UiFormElements\Model\Settings\Kind\Choice</item>
+                <item name="radio" xsi:type="object">Hryvinskyi\UiFormElements\Model\Settings\Kind\Choice</item>
+                <item name="picture_choice" xsi:type="object">Hryvinskyi\UiFormElements\Model\Settings\Kind\Choice</item>
+                <item name="switch" xsi:type="object">Hryvinskyi\UiFormElements\Model\Settings\Kind\Flag</item>
+                <item name="fixed" xsi:type="object">Hryvinskyi\UiFormElements\Model\Settings\Kind\Fixed</item>
+                <item name="number" xsi:type="object">Hryvinskyi\UiFormElements\Model\Settings\Kind\Number</item>
+                <item name="range" xsi:type="object">Hryvinskyi\UiFormElements\Model\Settings\Kind\Number</item>
+                <item name="text" xsi:type="object">Hryvinskyi\UiFormElements\Model\Settings\Kind\Text</item>
+                <item name="long" xsi:type="object">Hryvinskyi\UiFormElements\Model\Settings\Kind\Text</item>
+                <item name="css" xsi:type="object">Hryvinskyi\UiFormElements\Model\Settings\Kind\Text</item>
+                <item name="tags" xsi:type="object">Hryvinskyi\UiFormElements\Model\Settings\Kind\Tags</item>
+                <item name="category" xsi:type="object">Hryvinskyi\UiFormElements\Model\Settings\Kind\OneId</item>
+                <item name="categories" xsi:type="object">Hryvinskyi\UiFormElements\Model\Settings\Kind\SeveralIds</item>
+                <item name="products" xsi:type="object">Hryvinskyi\UiFormElements\Model\Settings\Kind\SeveralIds</item>
+                <item name="conditions" xsi:type="object">Hryvinskyi\UiFormElements\Model\Settings\Kind\Conditions</item>
+                <item name="folder" xsi:type="object">Hryvinskyi\UiFormElements\Model\Settings\Kind\Folder</item>
+                <item name="date" xsi:type="object">Hryvinskyi\UiFormElements\Model\Settings\Kind\Day</item>
+                <item name="position" xsi:type="object">Hryvinskyi\UiFormElements\Model\Settings\Kind\Place</item>
+                <item name="screens" xsi:type="object">Hryvinskyi\UiFormElements\Model\Settings\Kind\NumberForEachScreen</item>
+                <item name="screen_choice" xsi:type="object">Hryvinskyi\UiFormElements\Model\Settings\Kind\ChoiceForEachScreen</item>
+            </argument>
+        </arguments>
+    </type>
 </config>

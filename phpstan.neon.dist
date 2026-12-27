@@ -8,6 +8,13 @@ parameters:
         - vendor (?)
     bootstrapFiles:
         - ../../../../vendor/autoload.php
+    scanFiles:
+        - Test/phpstan/generated/SettingInterfaceFactory.stub
+        - Test/phpstan/generated/SettingOptionInterfaceFactory.stub
+        - Test/phpstan/generated/SettingConditionInterfaceFactory.stub
+        - Test/phpstan/generated/SettingLimitsInterfaceFactory.stub
+        - Test/phpstan/generated/SettingValuesInterfaceFactory.stub
+        - Test/phpstan/generated/SettingRefusalInterfaceFactory.stub
     scanDirectories:
         - ../../../../generated/code
         - ../../../../dev/tests/integration/framework

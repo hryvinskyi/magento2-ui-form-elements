@@ -1,0 +1,27 @@
+<?php
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+declare(strict_types=1);
+
+namespace Hryvinskyi\UiFormElements\Api\Settings;
+
+/**
+ * The declaration of the factory Magento generates for SettingOptionInterface
+ */
+class SettingOptionInterfaceFactory
+{
+    /**
+     * Create an instance
+     *
+     * @param array<string,mixed> $data
+     * @return SettingOptionInterface
+     */
+    public function create(array $data = []): SettingOptionInterface
+    {
+        throw new \BadMethodCallException('Declaration for static analysis only.');
+    }
+}
